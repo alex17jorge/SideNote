@@ -1,0 +1,103 @@
+.book-page {
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 300px 1fr;
+}
+
+.book-sidebar {
+  padding: 24px;
+
+  border-right: 1px solid #ddd;
+}
+
+.book-content {
+  min-width: 0;
+}
+
+.annotation-controls {
+  height: 70px;
+  padding: 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #ddd;
+}
+
+.annotation-filters {
+  display: flex;
+  gap: 15px;
+}
+
+.annotation-filters button {
+  width: 110px;
+  padding: 10px 0;
+
+  border: 1px solid #d8d2c3;
+  border-radius: 20px;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.annotation-filters button:hover {
+  background: #faf9f5;
+  border-color: black;
+}
+
+.annotations {
+  padding: 24px 40px;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+/*Annotation List Styles */
+.annotation-card {
+  padding: 20px;
+
+  border: 1px solid #d8d2c3;
+  background: #faf9f5;
+}
+
+.annotation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 14px;
+}
+
+.annotation-header span:first-child {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.annotation-header span:nth-child(2){
+    font-size: 11px;
+    color: #777;
+}
+
+.annotation-header span:last-child {
+  font-size: 12px;
+  color: #777;
+}
+
+
+.annotation-quote {
+    text-align: center;
+
+  margin: 0;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.annotation-note {
+    margin-top: 12px;
+    margin-bottom: 0;
+    color: #555;
+}
