@@ -51,7 +51,7 @@ export default function App() {
 
   {
       id: 3,
-      bookId: 2,
+      bookId: 1,
       type: "thought",
       page: 67,
       content: "I think this moment might be foreshadowing a bigger conflict later.",

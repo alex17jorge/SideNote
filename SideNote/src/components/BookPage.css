@@ -6,9 +6,8 @@
 }
 
 .book-sidebar {
-  padding: 24px;
-
-  border-right: 1px solid #ddd;
+    padding: 24px;
+    border-right: 1px solid #ddd;
 }
 
 .book-content {
@@ -48,43 +47,76 @@
 }
 
 .annotations {
-  padding: 24px 40px;
+    padding: 24px 40px;
+    column-count: 2;
+    column-gap: 18px;
+}
 
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+.book-cover {
+  width: 190px;
+  margin: 36px auto 28px;
+  position: relative;
+
+  border-radius: 3px 10px 10px 3px;
+  background: #d8d2c3;
+
+  box-shadow:
+    -6px 7px 0 #c8c0b0,
+    0 18px 30px rgba(32, 27, 20, 0.22);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.book-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+
+  border-radius: inherit;
 }
 
 /*Annotation List Styles */
 .annotation-card {
-  padding: 20px;
+    display: inline-block;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    break-inside: avoid;
+    margin: 0 0 18px;
 
-  border: 1px solid #d8d2c3;
-  background: #faf9f5;
+    padding: 20px;
+    border: 1px solid #d8d2c3;
+    background: #faf9f5;
 }
 
 .annotation-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
 
-  margin-bottom: 14px;
+    margin-bottom: 14px;
 }
 
 .annotation-header span:first-child {
+    justify-self: start;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
 .annotation-header span:nth-child(2){
+    justify-self: center;
     font-size: 11px;
     color: #777;
 }
 
 .annotation-header span:last-child {
-  font-size: 12px;
-  color: #777;
+    justify-self: end;
+    font-size: 12px;
+    color: #777;
 }
 
 

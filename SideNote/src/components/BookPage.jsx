@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
 import { AnnotationList } from "./AnnotationList";
+import gatsbyCover from "../images/gatsby_cover.jpg"
 import './BookPage.css'
 
 export function BookPage({books, annotations}) {
@@ -27,7 +28,7 @@ export function BookPage({books, annotations}) {
                 </div>
 
                 <div className="book-cover">
-                    <b>COVER</b>
+                    <img src={gatsbyCover} alt="The Great Gatsby Cover" />
                 </div>
 
                 <div className="book-info">
