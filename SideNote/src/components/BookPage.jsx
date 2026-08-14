@@ -1,14 +1,22 @@
 import { Link, useParams } from "react-router";
 import { AnnotationList } from "./AnnotationList";
-import gatsbyCover from "../images/gatsby_cover.jpg"
 import './BookPage.css'
+import { useState } from "react";
 
 export function BookPage({books, annotations}) {
+    const [filter, setFilter] = useState("all")
+
     const { id } = useParams()
     const bookId = Number(id)
     const book = books.find(book => book.id === bookId)
 
     const bookAnnotations = annotations.filter(annotation => annotation.bookId === bookId)
+
+    const filteredAnnotations = bookAnnotations.filter((annotation) => {
+        if (filter === "all") return true
+
+        return annotation.type === filter
+    })
 
     if (!book) {
         return (
@@ -28,7 +36,7 @@ export function BookPage({books, annotations}) {
                 </div>
 
                 <div className="book-cover">
-                    <img src={gatsbyCover} alt="The Great Gatsby Cover" />
+                    <b>Cover</b>
                 </div>
 
                 <div className="book-info">
@@ -56,17 +64,20 @@ export function BookPage({books, annotations}) {
             <main className="book-content">
                 <div className="annotation-controls">
                     <div className="annotation-filters">
-                        <button>All</button>
-                        <button>Quote</button>
-                        <button>Character</button>
-                        <button>Thought</button>
-                        <button>Reaction</button>
+                        <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>All</button>
+                        <button className={filter === "quote" ? "active" : ""} onClick={() => setFilter("quote")}>Quote</button>
+                        <button className={filter === "character" ? "active" : ""} onClick={() => setFilter("character")}>Character</button>
+                        <button className={filter === "thought" ? "active" : ""} onClick={() => setFilter("thought")}>Thought</button>
+                        <button className={filter === "reaction" ? "active" : ""} onClick={() => setFilter("reaction")}>Reaction</button>
                     </div>
-                    <span>Annotations Shown</span>
+                    <button className="add-button" type="button">
+                        <span aria-hidden="true">＋</span>
+                        Add note
+                    </button>
                 </div>
 
                 <div className="annotations">
-                    {bookAnnotations.map(annotation => (
+                    {filteredAnnotations.map(annotation => (
                             <AnnotationList key={annotation.id} annotation={annotation}/>
                     ))}
                 </div>
