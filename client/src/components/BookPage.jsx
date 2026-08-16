@@ -1,10 +1,14 @@
 import { Link, useParams } from "react-router";
 import { AnnotationList } from "./AnnotationList";
 import './BookPage.css'
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AddNoteModal } from "./AddNoteModal";
 
-export function BookPage({books, annotations}) {
+export function BookPage({books}) {
+    const [annotations, setAnnotations] = useState([])
+    const [isLoadingAnnotations, setIsLoadingAnnotations] = useState(true)
+    const [annotationError, setAnnotationError] = useState("")
+
     const [filter, setFilter] = useState("all")
     const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -12,13 +16,70 @@ export function BookPage({books, annotations}) {
     const bookId = Number(id)
     const book = books.find(book => book.id === bookId)
 
-    const bookAnnotations = annotations.filter(annotation => annotation.bookId === bookId)
+    const bookAnnotations = annotations
 
-    const filteredAnnotations = bookAnnotations.filter((annotation) => {
-        if (filter === "all") return true
 
-        return annotation.type === filter
-    })
+
+    useEffect(() => {
+        const controller = new AbortController()
+
+        async function loadAnnotations() {
+            setIsLoadingAnnotations(true)
+            setAnnotationError("")
+
+            try {
+                const response = await fetch (`/api/books/${bookId}/annotations`, {
+                    signal: controller.signal
+                })
+                const data = await response.json()
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Could not load annotations"
+                    )
+                }
+
+                setAnnotations(data)
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    console.error(error)
+                    setAnnotationError(error.message)
+                }
+            } finally {
+                if (!controller.signal.aborted) {
+                    setIsLoadingAnnotations(false)
+                }
+            }
+        }
+
+        loadAnnotations()
+
+        return () => controller.abort()
+    }, [bookId])
+
+    async function addAnnotation(newAnnotation){
+        const response = await fetch(`/api/books/${bookId}/annotations`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            }, body: JSON.stringify(newAnnotation)
+        })
+
+        const savedAnnotation = await response.json()
+
+        if (!response.ok){
+            throw new Error(
+                savedAnnotation.message || "Could not add annotation"
+            )
+        }
+
+        setAnnotations(currentAnnotations => [
+            savedAnnotation, 
+            ...currentAnnotations,
+        ])
+
+        return savedAnnotation
+    }
 
     if (!book) {
         return (
@@ -28,6 +89,12 @@ export function BookPage({books, annotations}) {
             </div>
         )
     }
+
+    const filteredAnnotations = bookAnnotations.filter((annotation) => {
+        if (filter === "all") return true
+
+        return annotation.type === filter
+    })
 
     return (
         <div className="book-page">
@@ -79,9 +146,27 @@ export function BookPage({books, annotations}) {
                 </div>
 
                 <div className="annotations">
-                    {filteredAnnotations.map(annotation => (
-                            <AnnotationList key={annotation.id} annotation={annotation}/>
+                    {isLoadingAnnotations && (
+                        <p>Loading annotations...</p>
+                    )}
+
+                    {!isLoadingAnnotations && annotationError && (
+                        <p>{annotationError}</p>
+                    )}
+                    
+                    {!isLoadingAnnotations && !annotationError && 
+                        filteredAnnotations.length === 0 && (
+                            <p>No annotations found.</p>
+                    )}
+
+                    {!isLoadingAnnotations && !annotationError && 
+                        filteredAnnotations.map(annotation => (
+                            <AnnotationList key={annotation.id} annotation={annotation} />
                     ))}
+
+
+
+
                 </div>
             </main>
 
@@ -89,9 +174,16 @@ export function BookPage({books, annotations}) {
                 <AddNoteModal 
                     book={book} 
                     onClose={()=>setIsModalOpen(false)} 
-                    onSubmit={newAnnotation => {
-                        console.log(newAnnotation)
-                        setIsModalOpen(false)
+                    onSubmit={async newAnnotation => {
+                        try {
+                            await addAnnotation(newAnnotation)
+                            setFilter("all")
+                            setIsModalOpen(false)
+                        } catch (error) {
+                            console.error(error)
+                            setAnnotationError(error.message)
+                        }
+                        
                     }} />
             )}
         </div>

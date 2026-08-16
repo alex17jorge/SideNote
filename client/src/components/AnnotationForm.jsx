@@ -13,7 +13,7 @@ export function AnnotationForm({book, onCancel, onSubmit}){
             page: Number(formData.get("page")),
             mood: formData.get("mood"),
             content: formData.get("content"),
-            ...AnnotationForm(type === 'quote' && {
+            ...(type === 'quote' && {
                 text: formData.get("text"),
             })
         })
@@ -54,7 +54,7 @@ export function AnnotationForm({book, onCancel, onSubmit}){
             </label>
 
             <div className="modal-actions">
-                <button className="cancel-button" type="button" onClick={()=>setIsFormOpen(false)}>Cancel</button>
+                <button className="cancel-button" type="button" onClick={onCancel}>Cancel</button>
                 <button className="save-button" type="submit">Save note</button>
             </div>
         </form>
