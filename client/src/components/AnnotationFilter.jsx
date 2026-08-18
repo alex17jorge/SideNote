@@ -1,4 +1,4 @@
-export function AnnotationFilter({filter, set}){
+export function AnnotationFilter({setfilter}){
     return (
         <div className="annotation-filters">
             <button onClick={() => setFilter("all")}>

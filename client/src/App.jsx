@@ -63,6 +63,28 @@ export default function App() {
     return savedBook
   }
 
+  async function updateBook(bookId, updates) {
+    const response = await fetch(`/api/books/${bookId}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      }, body: JSON.stringify(updates)
+    })
+
+    const updatedBook = await response.json()
+
+    if (!response.ok){
+      throw new Error(
+        updateBook.message || "Could not update book"
+      )
+    }
+
+    setBooks(currentBooks => currentBooks.map(book => book.id === updatedBook.id ? updatedBook : book))
+
+    return updatedBook
+
+  }
+
   if (isLoadingBooks) {
     return <p>Loading library...</p>
   }
@@ -74,7 +96,7 @@ export default function App() {
   return (
     <Routes>
       <Route path='/' element={<Library books={books} onAddBook={addBook}/>}/>
-      <Route path="/books/:id" element={<BookPage books={books} />} />
+      <Route path="/books/:id" element={<BookPage books={books} onUpdateBook={updateBook}/>} />
   
     </Routes>
   )

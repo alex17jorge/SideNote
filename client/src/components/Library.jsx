@@ -5,15 +5,27 @@ import { AddBookModal } from "./AddBookModal"
 
 export function Library( {books, onAddBook}){
   const [isAddBookOpen, setIsAddBookOpen] = useState(false)
+
   return (
-    <div>
-      <h1>Library</h1>
-      <div className="book-grid">
-        {books.map(book => (
-          <BookCard key={book.id} book={book}/>
+    <main className="library-page">
+      <header className="library-header">
+        <div className="library-heading">
+          <span className="library-eyebrow">SideNote | Personal archive</span>
+          <h1>Library</h1>
+        </div>
+
+        <div className="library-count" aria-label={`${books.length} books in your library`}>
+          <strong>{books.length}</strong>
+          <span>{books.length === 1 ? "book" : "books"}</span>
+        </div>
+      </header>
+
+      <section className="book-grid" aria-label="Your books">
+        <AddBookCard index={books.length} onClick={() => setIsAddBookOpen(true)}/>
+        {books.map((book, index) => (
+          <BookCard key={book.id} book={book} index={index}/>
         ))}
-        <AddBookCard onClick={() => setIsAddBookOpen(true)}/>
-      </div>
+      </section>
 
       {isAddBookOpen && (
         <AddBookModal 
@@ -32,6 +44,6 @@ export function Library( {books, onAddBook}){
         />
       )}
 
-    </div>
+    </main>
   )
 }

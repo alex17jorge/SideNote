@@ -3,11 +3,14 @@ import { AnnotationList } from "./AnnotationList";
 import './BookPage.css'
 import { useState, useEffect } from "react";
 import { AddNoteModal } from "./AddNoteModal";
+import { EditNoteModal } from "./EditNoteModal";
 
-export function BookPage({books}) {
+export function BookPage({books, onUpdateBook}) {
     const [annotations, setAnnotations] = useState([])
     const [isLoadingAnnotations, setIsLoadingAnnotations] = useState(true)
     const [annotationError, setAnnotationError] = useState("")
+
+    const [editingAnnotation, setEditingAnnotation] = useState(null)
 
     const [filter, setFilter] = useState("all")
     const [isModalOpen, setIsModalOpen] = useState(false)
@@ -15,6 +18,11 @@ export function BookPage({books}) {
     const { id } = useParams()
     const bookId = Number(id)
     const book = books.find(book => book.id === bookId)
+
+    const [status, setStatus] = useState(book?.status ?? "planned")
+    const [rating, setRating] = useState(book?.rating ?? "")
+    const [isSavingBook, setIsSavingBook] = useState(false)
+    const [bookUpdateError, setBookUpdateError] = useState("")
 
     const bookAnnotations = annotations
 
@@ -81,6 +89,59 @@ export function BookPage({books}) {
         return savedAnnotation
     }
 
+    async function handleBookUpdate(event) {
+        event.preventDefault()
+        setBookUpdateError("")
+
+        if (status === "completed" && rating == ""){
+            setBookUpdateError("Please provide a rating")
+            return
+        }
+
+        try {
+            setIsSavingBook(true)
+            await onUpdateBook(book.id, {
+                status, rating: status === "completed" ? Number(rating) : null,
+            })
+        } catch (error) {
+            setBookUpdateError(error.message)
+        } finally {
+            setIsSavingBook(false)
+        }
+    }
+
+    async function updateAnnotation(annotationId, updates) {
+        const response = await fetch(
+            `/api/books/${bookId}/annotations/${annotationId}`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(updates),
+            }
+        )
+
+        const updatedAnnotation = await response.json()
+
+        if (!response.ok) {
+            throw new Error(
+                updatedAnnotation.message ||
+                "Could not update annotation"
+            )
+        }
+
+        setAnnotations(currentAnnotations =>
+            currentAnnotations.map(annotation =>
+                annotation.id === updatedAnnotation.id
+                    ? updatedAnnotation
+                    : annotation
+            )
+        )
+
+        return updatedAnnotation
+    }
+
     if (!book) {
         return (
             <div>
@@ -105,7 +166,19 @@ export function BookPage({books}) {
                 </div>
 
                 <div className="book-cover">
-                    <b>Cover</b>
+                    <span className="book-cover__fallback" aria-hidden="true">
+                        {book.title.charAt(0)}
+                    </span>
+                    {book.coverId && (
+                        <img
+                            className="book-cover__image"
+                            src={`https://covers.openlibrary.org/b/id/${book.coverId}-L.jpg?default=false`}
+                            alt={`Cover of ${book.title}`}
+                            onError={(event) => {
+                                event.currentTarget.style.display = "none"
+                            }}
+                        />
+                    )}
                 </div>
 
                 <div className="book-info">
@@ -114,18 +187,46 @@ export function BookPage({books}) {
                 </div>
 
                 <div className="book-stats">
-                    <div>
-                        <span>Page </span>
-                        <span>{book.currentPage} / {book.totalPages}</span>
-                    </div>
-                    <div>
-                        <span>Status: </span>
-                        <span>{book.status}</span>
-                    </div>
-                    <div>
-                        <span>Annotations </span>
-                        <span>{bookAnnotations.length}</span>
-                    </div>
+                    <form className="book-update-form" onSubmit={handleBookUpdate}>
+                        <label htmlFor="book-status">
+                            Status
+                        </label>
+
+                        <select
+                            id="book-status"
+                            value={status}
+                            onChange={(event) => setStatus(event.target.value)}
+                        >
+                            <option value="reading">Reading</option>
+                            <option value="planned">Planned</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                        {status === "completed" && (
+                            <label htmlFor="book-rating">
+                                Rating
+                                <input
+                                    id="book-rating"
+                                    type="number"
+                                    min="0"
+                                    max="10"
+                                    step="0.5"
+                                    value={rating}
+                                    onChange={(event) => setRating(event.target.value)}
+                                    placeholder="0–10"
+                                    required
+                                />
+                            </label>
+                        )}
+
+                        {bookUpdateError && (
+                            <p role="alert">{bookUpdateError}</p>
+                        )}
+
+                        <button type="submit" disabled={isSavingBook}>
+                            {isSavingBook ? "Saving..." : "Save changes"}
+                        </button>
+                    </form>
                 </div>
 
             </aside>
@@ -161,7 +262,7 @@ export function BookPage({books}) {
 
                     {!isLoadingAnnotations && !annotationError && 
                         filteredAnnotations.map(annotation => (
-                            <AnnotationList key={annotation.id} annotation={annotation} />
+                            <AnnotationList key={annotation.id} annotation={annotation} onEdit={setEditingAnnotation}/>
                     ))}
 
 
@@ -186,6 +287,29 @@ export function BookPage({books}) {
                         
                     }} />
             )}
+
+            {editingAnnotation && (
+                <EditNoteModal
+                    book={book}
+                    annotation={editingAnnotation}
+                    onClose={() => setEditingAnnotation(null)}
+                    onSubmit={async updates => {
+                        try {
+                            await updateAnnotation(
+                                editingAnnotation.id,
+                                updates
+                            )
+
+                            setEditingAnnotation(null)
+                        } catch (error) {
+                            console.error(error)
+                            setAnnotationError(error.message)
+                        }
+                    }}
+                />
+            )}
+
+
         </div>
     )
 }

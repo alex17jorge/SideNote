@@ -146,4 +146,104 @@ router.post("/", async (req, res) => {
     }
 })
 
+router.patch("/:annotationId", async (req, res) => {
+    const bookId = Number(req.params.bookId)
+    const annotationId = Number(req.params.annotationId)
+
+    const {type, page, mood, text, content} = req.body
+
+    const pageNumber = Number(page)
+
+    if (
+        !Number.isInteger(bookId) ||
+        bookId <= 0 ||
+        !Number.isInteger(annotationId) ||
+        annotationId <= 0
+    ) {
+        return res.status(400).json({
+            message: "Invalid book or annotation ID",
+        })
+    }
+
+    if (!allowedTypes.has(type)) {
+        return res.status(400).json({
+            message: "Invalid annotation type",
+        })
+    }
+
+    if (!Number.isInteger(pageNumber) || pageNumber <= 0) {
+        return res.status(400).json({
+            message: "Page must be a positive integer",
+        })
+    }
+
+    if (!content?.trim()) {
+        return res.status(400).json({
+            message: "Annotation content is required",
+        })
+    }
+
+    if (type === "quote" && !text?.trim()) {
+        return res.status(400).json({
+            message: "Quote text is required",
+        })
+    }
+
+    try {
+        const result = await pool.query(
+            `
+                UPDATE annotations
+                SET
+                    type = $1,
+                    page = $2,
+                    mood = $3,
+                    text = $4,
+                    content = $5
+                WHERE id = $6
+                  AND book_id = $7
+                RETURNING
+                    id,
+                    book_id AS "bookId",
+                    type,
+                    page,
+                    mood,
+                    text,
+                    content,
+                    created_at AS "createdAt"
+            `,
+            [
+                type,
+                pageNumber,
+                mood?.trim() || null,
+                type === "quote"
+                    ? text.trim()
+                    : null,
+                content.trim(),
+                annotationId,
+                bookId,
+            ]
+        )
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Annotation not found",
+            })
+        }
+
+        res.json(result.rows[0])
+    } catch (error) {
+        console.error(error)
+
+        if (error.code === "23514" || error.code === "23502") {
+            return res.status(400).json({
+                message: "Invalid annotation data",
+            })
+        }
+
+        res.status(500).json({
+            message: "Could not update annotation",
+        })
+    }
+})
+
 export default router

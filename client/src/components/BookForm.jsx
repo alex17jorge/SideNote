@@ -1,4 +1,21 @@
+import { useState } from "react"
+import { CoverPicker } from "./CoverPicker"
+
 export function BookForm({onCancel, onSubmit}) {
+    const [title, setTitle] = useState("")
+    const [author, setAuthor] = useState("")
+    const [coverId, setCoverId] = useState(null)
+    
+    function handleTitleChange(event){
+        setTitle(event.target.value)
+        setCoverId(null)
+    }
+
+    function handleAuthorChange(event){
+        setAuthor(event.target.value)
+        setCoverId(null)
+    }
+
     function handleSubmit(event){
         event.preventDefault()
 
@@ -8,10 +25,9 @@ export function BookForm({onCancel, onSubmit}) {
         onSubmit({
             title: formData.get("title"),
             author: formData.get("author"),
-            currentPage: Number(formData.get("currentPage")),
-            totalPages: Number(formData.get("totalPages")),
             rating: rating === "" ? null : Number(rating),
             status: formData.get("status"),
+            coverId
         })
     }
 
@@ -19,7 +35,13 @@ export function BookForm({onCancel, onSubmit}) {
         <form className="note-form" onSubmit={handleSubmit}>
             <label>
                 Title
-                <input type="text" name="title" placeholder="Book title" required />
+                <input 
+                    type="text" 
+                    name="title" 
+                    value={title}
+                    onChange={handleTitleChange}
+                    placeholder="Book title" 
+                    required />
             </label>
 
             <label>
@@ -27,33 +49,14 @@ export function BookForm({onCancel, onSubmit}) {
                 <input
                 type="text"
                 name="author"
+                value={author}
+                onChange={handleAuthorChange}
                 placeholder="Author name"
                 required
                 />
             </label>
 
-            <div className="form-row">
-                <label>
-                Current page
-                <input
-                    type="number"
-                    name="currentPage"
-                    min="0"
-                    defaultValue="0"
-                    required
-                />
-                </label>
-
-                <label>
-                Total pages
-                <input
-                    type="number"
-                    name="totalPages"
-                    min="1"
-                    required
-                />
-                </label>
-            </div>
+            <CoverPicker title={title} author={author} selectedCoverId={coverId} onSelect={setCoverId}/>
 
             <div className="form-row">
                 <label>

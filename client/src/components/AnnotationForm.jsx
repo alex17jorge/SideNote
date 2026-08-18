@@ -1,7 +1,7 @@
 import { useState } from "react"
 
-export function AnnotationForm({book, onCancel, onSubmit}){
-    const [type, setType] = useState("thought")
+export function AnnotationForm({book, onCancel, onSubmit, initialValues = null}){
+    const [type, setType] = useState(initialValues?.type ?? "thought")
 
     function handleSubmit(event){
         event.preventDefault()
@@ -9,13 +9,11 @@ export function AnnotationForm({book, onCancel, onSubmit}){
 
         onSubmit({
             bookId: book.id,
-            type: formData.get("type"),
+            type,
             page: Number(formData.get("page")),
             mood: formData.get("mood"),
             content: formData.get("content"),
-            ...(type === 'quote' && {
-                text: formData.get("text"),
-            })
+            text: type === "quote" ? formData.get("text") : null
         })
     }
 
@@ -34,28 +32,28 @@ export function AnnotationForm({book, onCancel, onSubmit}){
             {type === "quote" && (
                 <label className="quote-field">
                     Quote
-                    <textarea name="text" rows="3" placeholder="Enter the quote from the book..." required />
+                    <textarea name="text" rows="3" defaultValue={initialValues?.text ?? ""} required />
                 </label>
             )}
 
             <div className="form-row">
                 <label>
                     Page
-                    <input type="number" name="page" min="1" max={book.totalPages} required/>
+                    <input type="number" name="page" min="1" defaultValue={initialValues?.page ?? ""} required/>
                 </label>
                 <label>
                     Mood
-                    <input type="text" name="mood" placeholder="Curious" />
+                    <input type="text" name="mood" defaultValue={initialValues?.mood ?? ""} placeholder="Curious" />
                 </label>
             </div>
             <label>
                 Note
-                <textarea name="content" rows="5" placeholder="What stood out to you?" required />
+                <textarea name="content" rows="5" defaultValue={initialValues?.content ?? ""} required />
             </label>
 
             <div className="modal-actions">
                 <button className="cancel-button" type="button" onClick={onCancel}>Cancel</button>
-                <button className="save-button" type="submit">Save note</button>
+                <button className="save-button" type="submit">{initialValues ? "Save changes" : "Save note"}</button>
             </div>
         </form>
     )

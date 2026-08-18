@@ -1,5 +1,104 @@
+.library-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(32px, 6vw, 40px);
+  color: #24221d;
+  background:
+    radial-gradient(circle at 88% 8%, rgb(176 134 67 / 12%), transparent 25rem),
+    linear-gradient(135deg, rgb(255 255 255 / 28%), transparent 42%),
+    #f5f1e8;
+}
+
+.library-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto clamp(36px, 6vw, 68px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid #cec5b4;
+}
+
+.library-eyebrow {
+  display: block;
+  margin-bottom: 11px;
+  color: #8b6540;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.library-heading h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 7vw, 78px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.library-heading p {
+  max-width: 470px;
+  margin: 18px 0 0;
+  color: #686256;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 2vw, 18px);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.library-count {
+  display: grid;
+  min-width: 76px;
+  padding-left: 24px;
+  border-left: 1px solid #cec5b4;
+}
+
+.library-count strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.library-count span {
+  margin-top: 4px;
+  color: #777064;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .book-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .library-page {
+    padding: 28px 20px 48px;
+  }
+
+  .library-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .library-count {
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    gap: 7px;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .library-count strong {
+    font-size: 30px;
+  }
 }

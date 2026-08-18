@@ -10,10 +10,9 @@ router.get("/", async (req, res) => {
                 id,
                 title,
                 author,
-                current_page AS "currentPage",
-                total_pages AS "totalPages",
                 rating::float AS rating,
-                status
+                status,
+                cover_id AS "coverId"
             FROM books
             ORDER BY id
         `)
@@ -36,16 +35,25 @@ const allowedStatuses = new Set([
 
 router.post("/", async (req, res) => {
     const {
-        title, 
+        title,
         author,
-        currentPage = 0,
-        totalPages,
         rating = null,
         status = "reading",
+        coverId = null,
     } = req.body
 
-    const currentPageNumber = Number(currentPage)
-    const totalPagesNumber = Number(totalPages)
+    const coverIdNumber = coverId === null || coverId === undefined || coverId === "" ? null :Number(coverId)
+    if (
+        coverIdNumber !== null &&
+        (
+            !Number.isInteger(coverIdNumber) ||
+            coverIdNumber <= 0
+        )
+    ) {
+        return res.status(400).json({
+            message: "Invalid cover ID",
+        })
+    }
 
     const ratingNumber = 
         rating === null || rating === undefined || rating === ""
@@ -55,25 +63,6 @@ router.post("/", async (req, res) => {
     if (!title?.trim() || !author?.trim()) {
         return res.status(400).json({
             message: "Title and author are required",
-        })
-    }
-
-    if (
-        !Number.isInteger(totalPagesNumber) ||
-        totalPagesNumber <= 0
-    ) {
-        return res.status(400).json({
-            message: "Total pages must be a positive integer",
-        })
-    }
-
-    if (
-        !Number.isInteger(currentPageNumber) ||
-            currentPageNumber < 0 ||
-            currentPageNumber > totalPagesNumber
-    ) {
-        return res.status(400).json({
-            message: "Current page must be between 0 and total pages",
         })
     }
 
@@ -102,28 +91,25 @@ router.post("/", async (req, res) => {
             INSERT INTO books (
             title,
             author,
-            current_page,
-            total_pages,
             rating,
-            status
+            status,
+            cover_id
             )
-            VALUES ($1, $2, $3, $4, $5, $6)
+            VALUES ($1, $2, $3, $4, $5)
             RETURNING
             id,
             title,
             author,
-            current_page AS "currentPage",
-            total_pages AS "totalPages",
             rating::float AS rating,
-            status
+            status,
+            cover_id AS "coverId"
         `,
         [
             title.trim(),
             author.trim(),
-            currentPageNumber,
-            totalPagesNumber,
             ratingNumber,
             status,
+            coverIdNumber
         ]
     )
 
@@ -142,5 +128,169 @@ router.post("/", async (req, res) => {
         })
     }
 })
+
+router.patch("/:id", async (req, res) => {
+    const bookId = Number(req.params.id)
+    const {status, rating = null} = req.body
+
+    if (!Number.isInteger(bookId) || bookId <= 0) {
+        return res.status(400).json({
+            message: "Invalid book ID"
+        })
+    }
+
+    if (!allowedStatuses.has(status)) {
+        return res.status(400).json({
+            message: "Invalid book status"
+        })
+    }
+
+    const ratingNumber = rating === null || rating === "" ? null : Number(rating)
+
+    if (ratingNumber !== null && (
+        !Number.isFinite(ratingNumber) || ratingNumber < 0 || ratingNumber > 10
+    )) {
+        return res.status(400).json({
+            message: "Rating must be between 0 and 10"
+        })
+    }
+
+    if (status === "completed" && ratingNumber === null) {
+        return res.status(400).json({
+            message: "A rating is required for completed books",
+        })
+    }
+
+    try {
+        const result = await pool.query(
+            `
+                UPDATE books
+                SET status = $1,
+                    rating = $2
+                WHERE id = $3
+                RETURNING
+                    id,
+                    title,
+                    author,
+                    rating::float AS rating,
+                    status,
+                    cover_id AS "coverId"
+            `,
+            [
+                status,
+                status === "completed" ? ratingNumber : null,
+                bookId,
+            ]
+        )
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Book not found",
+            })
+        }
+
+        res.json(result.rows[0])
+    } catch (error) {
+        console.error("Open Library cover search failed:", error)
+
+        const timedOut =
+            error.name === "TimeoutError" ||
+            error.cause?.code === "UND_ERR_CONNECT_TIMEOUT"
+
+        res.status(timedOut ? 504 : 502).json({
+            message: timedOut
+                ? "The book cover service timed out. Please try again."
+                : "Could not search for book covers",
+        })
+    }
+})
+
+async function fetchWithRetry(url, options, attempts = 2) {
+    let lastError
+
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
+        try {
+            const response = await fetch(url, {
+                ...options,
+                signal: AbortSignal.timeout(15000),
+            })
+
+            if (!response.ok) {
+                throw new Error(
+                    `Open Library returned ${response.status}`
+                )
+            }
+
+            return response
+        } catch (error) {
+            lastError = error
+
+            if (attempt < attempts - 1) {
+                await new Promise(resolve =>
+                    setTimeout(resolve, 1000)
+                )
+            }
+        }
+    }
+
+    throw lastError
+}
+
+router.get("/cover-search", async (req, res) => {
+    const title = req.query.title?.trim()
+    const author = req.query.author?.trim()
+
+    if (!title || !author) {
+        return res.status(400).json({
+            message: "Title and author are required"
+        })
+    }
+
+    const parameters = new URLSearchParams({
+        title,
+        author,
+        fields: "key,title,author_name,cover_i,first_publish_year",
+        limit: "5"
+    })
+
+    try {
+        const response = await fetchWithRetry(
+            `https://openlibrary.org/search.json?${parameters.toString()}`,
+            {
+                headers: {
+                    "User-Agent": "SideNote/1.0 (alex17jorge17@gmail.com)",
+                    "Accept": "application/json"
+                }
+            }
+        )
+
+        if (!response.ok) {
+            throw new Error("Open Library request failed")
+        }
+
+        const data = await response.json()
+
+        const matches = data.docs
+            .filter(book => book.cover_i)
+            .map(book => ({
+                workId: book.key,
+                title: book.title,
+                authors: book.author_name ?? [],
+                year: book.first_publish_year ?? null,
+                coverId: book.cover_i,
+                coverUrl:
+                    `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
+            }))
+        res.json(matches)
+
+    } catch (error) {
+        console.error(error)
+
+        res.status(502).json({
+            message: "Could not search for book covers"
+        })
+    }
+})
+
 
 export default router
