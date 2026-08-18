@@ -2,11 +2,11 @@
   box-sizing: border-box;
   min-height: 100vh;
   padding: clamp(32px, 6vw, 40px);
-  color: #24221d;
+  color: var(--text-primary);
   background:
-    radial-gradient(circle at 88% 8%, rgb(176 134 67 / 12%), transparent 25rem),
-    linear-gradient(135deg, rgb(255 255 255 / 28%), transparent 42%),
-    #f5f1e8;
+    radial-gradient(circle at 88% 8%, rgb(110 110 115 / 8%), transparent 25rem),
+    linear-gradient(135deg, rgb(110 110 115 / 3%), transparent 42%),
+    var(--surface-page);
 }
 
 .library-header {
@@ -17,13 +17,13 @@
   max-width: 1280px;
   margin: 0 auto clamp(36px, 6vw, 68px);
   padding-bottom: 24px;
-  border-bottom: 1px solid #cec5b4;
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .library-eyebrow {
   display: block;
   margin-bottom: 11px;
-  color: #8b6540;
+  color: var(--accent-warm);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -42,7 +42,7 @@
 .library-heading p {
   max-width: 470px;
   margin: 18px 0 0;
-  color: #686256;
+  color: var(--text-muted);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(15px, 2vw, 18px);
   font-style: italic;
@@ -53,7 +53,7 @@
   display: grid;
   min-width: 76px;
   padding-left: 24px;
-  border-left: 1px solid #cec5b4;
+  border-left: 1px solid var(--line-subtle);
 }
 
 .library-count strong {
@@ -65,7 +65,7 @@
 
 .library-count span {
   margin-top: 4px;
-  color: #777064;
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;

@@ -65,9 +65,9 @@ export function BookForm({onCancel, onSubmit}) {
                     type="number"
                     name="rating"
                     min="0"
-                    max="10"
+                    max="5"
                     step="0.5"
-                    placeholder="0–10"
+                    placeholder="0–5"
                 />
                 </label>
 

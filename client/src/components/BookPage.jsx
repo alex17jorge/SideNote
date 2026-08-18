@@ -89,25 +89,43 @@ export function BookPage({books, onUpdateBook}) {
         return savedAnnotation
     }
 
-    async function handleBookUpdate(event) {
-        event.preventDefault()
+    async function saveBookUpdate(nextStatus, nextRating) {
         setBookUpdateError("")
-
-        if (status === "completed" && rating == ""){
-            setBookUpdateError("Please provide a rating")
-            return
-        }
 
         try {
             setIsSavingBook(true)
-            await onUpdateBook(book.id, {
-                status, rating: status === "completed" ? Number(rating) : null,
+            const updatedBook = await onUpdateBook(book.id, {
+                status: nextStatus,
+                rating: nextStatus === "completed" ? Number(nextRating) : null,
             })
+
+            setStatus(updatedBook.status)
+            setRating(updatedBook.rating ?? "")
         } catch (error) {
+            setStatus(book.status)
+            setRating(book.rating ?? "")
             setBookUpdateError(error.message)
         } finally {
             setIsSavingBook(false)
         }
+    }
+
+    function handleStatusChange(nextStatus) {
+        if (isSavingBook || nextStatus === status) return
+
+        setStatus(nextStatus)
+        setBookUpdateError("")
+
+        if (nextStatus !== "completed") {
+            saveBookUpdate(nextStatus, null)
+        }
+    }
+
+    function handleRatingChange(nextRating) {
+        if (isSavingBook) return
+
+        setRating(nextRating)
+        saveBookUpdate("completed", nextRating)
     }
 
     async function updateAnnotation(annotationId, updates) {
@@ -187,46 +205,64 @@ export function BookPage({books, onUpdateBook}) {
                 </div>
 
                 <div className="book-stats">
-                    <form className="book-update-form" onSubmit={handleBookUpdate}>
-                        <label htmlFor="book-status">
-                            Status
-                        </label>
+                    <div className="reading-state">
+                        <div className="reading-state__header">
+                            <span>Reading status</span>
+                            <span className="reading-state__save" aria-live="polite">
+                                {isSavingBook
+                                    ? "Saving…"
+                                    : status === "completed" && rating === ""
+                                        ? "Choose a rating"
+                                        : "Auto-saved"}
+                            </span>
+                        </div>
 
-                        <select
-                            id="book-status"
-                            value={status}
-                            onChange={(event) => setStatus(event.target.value)}
-                        >
-                            <option value="reading">Reading</option>
-                            <option value="planned">Planned</option>
-                            <option value="completed">Completed</option>
-                        </select>
+                        <div className="status-options" role="group" aria-label="Reading status">
+                            {["planned", "reading", "completed"].map(option => (
+                                <button
+                                    key={option}
+                                    type="button"
+                                    className={status === option ? "active" : ""}
+                                    onClick={() => handleStatusChange(option)}
+                                    disabled={isSavingBook}
+                                    aria-pressed={status === option}
+                                >
+                                    {option}
+                                </button>
+                            ))}
+                        </div>
 
                         {status === "completed" && (
-                            <label htmlFor="book-rating">
-                                Rating
-                                <input
-                                    id="book-rating"
-                                    type="number"
-                                    min="0"
-                                    max="10"
-                                    step="0.5"
-                                    value={rating}
-                                    onChange={(event) => setRating(event.target.value)}
-                                    placeholder="0–10"
-                                    required
-                                />
-                            </label>
+                            <div className="rating-picker">
+                                <div className="rating-picker__label">
+                                    <span>Your rating</span>
+                                    <strong>{rating === "" ? "—" : rating}<small>/5</small></strong>
+                                </div>
+
+                                <div className="rating-options" role="group" aria-label="Book rating out of 5 stars">
+                                    {[1, 2, 3, 4, 5].map(score => (
+                                        <button
+                                            key={score}
+                                            type="button"
+                                            className={Number(rating) >= score ? "active" : ""}
+                                            onClick={() => handleRatingChange(score)}
+                                            disabled={isSavingBook}
+                                            aria-label={`Rate ${score} out of 5 stars`}
+                                            aria-pressed={Number(rating) === score}
+                                        >
+                                            <span aria-hidden="true">★</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
                         )}
 
                         {bookUpdateError && (
-                            <p role="alert">{bookUpdateError}</p>
+                            <p className="reading-state__error" role="alert">
+                                {bookUpdateError}
+                            </p>
                         )}
-
-                        <button type="submit" disabled={isSavingBook}>
-                            {isSavingBook ? "Saving..." : "Save changes"}
-                        </button>
-                    </form>
+                    </div>
                 </div>
 
             </aside>

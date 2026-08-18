@@ -2,6 +2,8 @@ import "./BookCard.css"
 import { Link } from "react-router"
 
 export function BookCard({ book, index = 0 }) {
+  const starCount = Math.min(5, Math.max(0, Math.round(Number(book.rating))))
+
   return (
     <Link
       to={`/books/${book.id}`}
@@ -30,7 +32,12 @@ export function BookCard({ book, index = 0 }) {
 
       <div className="book-card__footer">
         {book.rating !== null ? (
-          <span>{book.rating}/10</span>
+          <span
+            className="book-card__rating"
+            aria-label={`${book.rating} out of 5 stars`}
+          >
+            <span aria-hidden="true">{"★".repeat(starCount)}</span>
+          </span>
         ) : (
           <span>TBC</span>
         )}

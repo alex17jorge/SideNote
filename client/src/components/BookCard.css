@@ -7,13 +7,13 @@
   min-height: 330px;
   overflow: hidden;
   padding: 22px 22px 20px 30px;
-  border: 1px solid #cfc5b2;
+  border: 1px solid var(--line-subtle);
   border-radius: 4px 11px 11px 4px;
-  color: #28251f;
+  color: var(--text-primary);
   background:
-    linear-gradient(105deg, rgb(61 47 25 / 7%), transparent 16%),
-    #fbf8f1;
-  box-shadow: -5px 7px 0 #d8cebd, 0 16px 34px rgb(61 50 31 / 9%);
+    linear-gradient(105deg, rgb(110 110 115 / 7%), transparent 16%),
+    var(--surface-card);
+  box-shadow: -5px 7px 0 var(--line-subtle), 0 16px 34px rgb(0 0 0 / 7%);
   text-decoration: none;
   animation: book-enter 420ms both;
   animation-delay: calc(var(--card-index) * 55ms);
@@ -21,14 +21,14 @@
 }
 
 .book-card:hover {
-  border-color: #aa9c84;
-  box-shadow: -7px 9px 0 #cfc3af, 0 24px 46px rgb(61 50 31 / 15%);
+  border-color: var(--accent-sage);
+  box-shadow: -7px 9px 0 #d1d1d3, 0 24px 46px rgb(0 0 0 / 12%);
   transform: translateY(-5px) rotate(-0.35deg);
 }
 
 .book-card:focus-visible,
 .add-book-card:focus-visible {
-  outline: 3px solid #8b6540;
+  outline: 3px solid var(--accent-sage);
   outline-offset: 4px;
 }
 
@@ -36,8 +36,8 @@
   position: absolute;
   inset: 0 auto 0 10px;
   width: 1px;
-  background: #d2c7b5;
-  box-shadow: 3px 0 8px rgb(65 49 25 / 10%);
+  background: var(--line-subtle);
+  box-shadow: 3px 0 8px rgb(0 0 0 / 9%);
 }
 
 .book-card__topline,
@@ -49,7 +49,7 @@
 }
 
 .book-card__number {
-  color: #a29a8e;
+  color: var(--text-muted);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   font-style: italic;
@@ -67,18 +67,18 @@
 }
 
 .book-status--reading {
-  color: #286656;
-  background: #e9f1eb;
+  color: #4f4f54;
+  background: rgb(110 110 115 / 10%);
 }
 
 .book-status--planned {
-  color: #80633d;
-  background: #f4eddd;
+  color: var(--text-muted);
+  background: rgb(110 110 115 / 7%);
 }
 
 .book-status--completed {
-  color: #654779;
-  background: #efe8f2;
+  color: var(--text-primary);
+  background: rgb(17 17 17 / 7%);
 }
 
 .book-card__title-block {
@@ -96,7 +96,7 @@
   z-index: -1;
   top: 50%;
   right: -8px;
-  color: rgb(128 99 61 / 8%);
+  color: rgb(17 17 17 / 5%);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 150px;
   line-height: 1;
@@ -116,24 +116,31 @@
 
 .book-card__title-block p {
   margin: 11px 0 0;
-  color: #70695e;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
 .book-card__footer {
   padding-top: 15px;
-  border-top: 1px solid #ded6c8;
-  color: #777064;
+  border-top: 1px solid var(--line-subtle);
+  color: var(--text-muted);
   font-size: 11px;
 }
 
-.book-card__footer span:last-child {
-  color: #4c473f;
+.book-card__footer > span:last-child {
+  color: var(--text-primary);
   font-weight: 600;
   transition: transform 150ms ease;
 }
 
-.book-card:hover .book-card__footer span:last-child {
+.book-card__footer > span.book-card__rating {
+  color: var(--accent-gold);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.book-card:hover .book-card__footer > span:last-child {
   transform: translateX(3px);
 }
 
@@ -144,10 +151,10 @@
   justify-content: center;
   min-height: 330px;
   padding: 24px;
-  border: 1px dashed #b9ae9b;
+  border: 1px dashed var(--line-subtle);
   border-radius: 10px;
-  color: #625c51;
-  background: rgb(255 255 255 / 20%);
+  color: var(--text-muted);
+  background: rgb(255 255 255 / 34%);
   cursor: pointer;
   animation: book-enter 420ms both;
   animation-delay: calc(var(--card-index) * 55ms);
@@ -155,9 +162,9 @@
 }
 
 .add-book-card:hover {
-  color: #28251f;
-  background: rgb(255 255 255 / 52%);
-  border-color: #887b66;
+  color: var(--text-primary);
+  background: var(--surface-card);
+  border-color: var(--accent-sage);
   transform: translateY(-10px);
 }
 
@@ -168,7 +175,7 @@
   width: 54px;
   height: 54px;
   margin-bottom: 18px;
-  border: 1px solid #b9ae9b;
+  border: 1px solid #c9c9cc;
   border-radius: 50%;
   font-size: 0;
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
@@ -193,9 +200,9 @@
 
 .add-book-card:hover .add-book-card__icon {
   color: #fff;
-  background: #28251f;
-  border-color: #28251f;
-  box-shadow: 0 0 0 5px rgb(40 37 31 / 12%);
+  background: var(--accent-sage);
+  border-color: var(--accent-sage);
+  box-shadow: 0 0 0 5px rgb(17 17 17 / 10%);
 }
 
 .add-book-card__label {
@@ -205,7 +212,7 @@
 
 .add-book-card__hint {
   margin-top: 7px;
-  color: #8a8377;
+  color: var(--text-muted);
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;

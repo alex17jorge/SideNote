@@ -71,11 +71,11 @@ router.post("/", async (req, res) => {
         (
             !Number.isFinite(ratingNumber) ||
             ratingNumber < 0 ||
-            ratingNumber > 10
+            ratingNumber > 5
         )
     ) {
         return res.status(400).json({
-            message: "Rating must be between 0 and 10",
+            message: "Rating must be between 0 and 5",
         })
     }
 
@@ -148,10 +148,10 @@ router.patch("/:id", async (req, res) => {
     const ratingNumber = rating === null || rating === "" ? null : Number(rating)
 
     if (ratingNumber !== null && (
-        !Number.isFinite(ratingNumber) || ratingNumber < 0 || ratingNumber > 10
+        !Number.isFinite(ratingNumber) || ratingNumber < 0 || ratingNumber > 5
     )) {
         return res.status(400).json({
-            message: "Rating must be between 0 and 10"
+            message: "Rating must be between 0 and 5"
         })
     }
 

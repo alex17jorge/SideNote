@@ -1,6 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
 :root {
+  --surface-page: #ffffff;
+  --surface-sidebar: #f7f7f7;
+  --surface-card: #ffffff;
+  --surface-raised: #f5f5f5;
+  --surface-input: #ffffff;
+  --text-primary: #111111;
+  --text-muted: #6e6e73;
+  --line-subtle: #dedee0;
+  --accent-sage: #111111;
+  --accent-warm: #111111;
+  --accent-gold: #6e6e73;
+
   font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -10,6 +22,8 @@
 
 body {
   margin: 0;
+  color: var(--text-primary);
+  background: var(--surface-page);
   font-family: inherit;
 }
 
