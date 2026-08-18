@@ -26,6 +26,27 @@
   transform: translateY(-5px) rotate(-0.35deg);
 }
 
+button.book-card {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.book-card--selectable:hover {
+  transform: translateY(-3px);
+}
+
+.book-card--selected {
+  border-color: #111;
+  box-shadow: -5px 7px 0 #c7c7ca, inset 0 0 0 2px #111, 0 20px 40px rgb(0 0 0 / 12%);
+}
+
+.book-card--selected:hover {
+  border-color: #111;
+  box-shadow: -5px 7px 0 #c7c7ca, inset 0 0 0 2px #111, 0 24px 46px rgb(0 0 0 / 14%);
+}
+
 .book-card:focus-visible,
 .add-book-card:focus-visible {
   outline: 3px solid var(--accent-sage);
@@ -55,6 +76,27 @@
   font-style: italic;
 }
 
+.book-card__selection {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #98989d;
+  border-radius: 50%;
+  color: #fff;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.book-card--selected .book-card__selection {
+  border-color: #111;
+  background: #111;
+}
+
 .book-status {
   padding: 5px 8px;
   border: 1px solid currentColor;
@@ -67,18 +109,18 @@
 }
 
 .book-status--reading {
-  color: #4f4f54;
-  background: rgb(110 110 115 / 10%);
+  color: #48484a;
+  background: #e7e7e9;
 }
 
 .book-status--planned {
   color: var(--text-muted);
-  background: rgb(110 110 115 / 7%);
+  background: #f2f2f3;
 }
 
 .book-status--completed {
-  color: var(--text-primary);
-  background: rgb(17 17 17 / 7%);
+  color: #1c1c1e;
+  background: #d8d8da;
 }
 
 .book-card__title-block {
@@ -151,7 +193,7 @@
   justify-content: center;
   min-height: 330px;
   padding: 24px;
-  border: 1px dashed var(--line-subtle);
+  border: 1px dashed #a8a8ad;
   border-radius: 10px;
   color: var(--text-muted);
   background: rgb(255 255 255 / 34%);

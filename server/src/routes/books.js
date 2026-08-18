@@ -129,6 +129,44 @@ router.post("/", async (req, res) => {
     }
 })
 
+router.delete("/", async (req, res) => {
+    const { ids } = req.body
+
+    if (!Array.isArray(ids) || ids.length === 0) {
+        return res.status(400).json({
+            message: "Select at least one book to delete",
+        })
+    }
+
+    const bookIds = [...new Set(ids.map(Number))]
+
+    if (bookIds.some(id => !Number.isInteger(id) || id <= 0)) {
+        return res.status(400).json({
+            message: "Invalid book IDs",
+        })
+    }
+
+    try {
+        const result = await pool.query(
+            `
+                DELETE FROM books
+                WHERE id = ANY($1::int[])
+                RETURNING id
+            `,
+            [bookIds]
+        )
+
+        res.json({
+            deletedIds: result.rows.map(book => book.id),
+        })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({
+            message: "Could not delete books",
+        })
+    }
+})
+
 router.patch("/:id", async (req, res) => {
     const bookId = Number(req.params.id)
     const {status, rating = null} = req.body

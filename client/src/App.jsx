@@ -85,6 +85,29 @@ export default function App() {
 
   }
 
+  async function deleteBooks(bookIds) {
+    const response = await fetch("/api/books", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ids: bookIds })
+    })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+      throw new Error(result.message || "Could not delete books")
+    }
+
+    const deletedIds = new Set(result.deletedIds)
+    setBooks(currentBooks =>
+      currentBooks.filter(book => !deletedIds.has(book.id))
+    )
+
+    return result.deletedIds
+  }
+
   if (isLoadingBooks) {
     return <p>Loading library...</p>
   }
@@ -95,7 +118,16 @@ export default function App() {
   
   return (
     <Routes>
-      <Route path='/' element={<Library books={books} onAddBook={addBook}/>}/>
+      <Route
+        path='/'
+        element={
+          <Library
+            books={books}
+            onAddBook={addBook}
+            onDeleteBooks={deleteBooks}
+          />
+        }
+      />
       <Route path="/books/:id" element={<BookPage books={books} onUpdateBook={updateBook}/>} />
   
     </Routes>

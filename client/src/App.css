@@ -72,6 +72,64 @@
   text-transform: uppercase;
 }
 
+.library-meta {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+
+.library-delete-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.library-delete-button,
+.library-delete-cancel {
+  min-height: 38px;
+  padding: 9px 13px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.library-delete-button {
+  border: 1px solid #111;
+  color: #fff;
+  background: #111;
+}
+
+.library-delete-button:hover:not(:disabled) {
+  background: #343438;
+  border-color: #343438;
+}
+
+.library-delete-cancel {
+  border: 1px solid var(--line-subtle);
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.library-delete-cancel:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.library-delete-button:focus-visible,
+.library-delete-cancel:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.library-delete-button:disabled,
+.library-delete-cancel:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
 .book-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
@@ -96,6 +154,17 @@
     gap: 7px;
     padding-left: 0;
     border-left: 0;
+  }
+
+  .library-meta {
+    width: 100%;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .library-delete-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
   }
 
   .library-count strong {
