@@ -146,6 +146,52 @@ router.post("/", async (req, res) => {
     }
 })
 
+router.delete("/", async (req, res) => {
+    const bookId = Number(req.params.bookId)
+    const { ids } = req.body
+
+    if (!Number.isInteger(bookId) || bookId <= 0) {
+        return res.status(400).json({
+            message: "Invalid book ID",
+        })
+    }
+
+    if (!Array.isArray(ids) || ids.length === 0) {
+        return res.status(400).json({
+            message: "Select at least one annotation to delete",
+        })
+    }
+
+    const annotationIds = [...new Set(ids.map(Number))]
+
+    if (annotationIds.some(id => !Number.isInteger(id) || id <= 0)) {
+        return res.status(400).json({
+            message: "Invalid annotation IDs",
+        })
+    }
+
+    try {
+        const result = await pool.query(
+            `
+                DELETE FROM annotations
+                WHERE book_id = $1
+                  AND id = ANY($2::int[])
+                RETURNING id
+            `,
+            [bookId, annotationIds]
+        )
+
+        res.json({
+            deletedIds: result.rows.map(annotation => annotation.id),
+        })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({
+            message: "Could not delete annotations",
+        })
+    }
+})
+
 router.patch("/:annotationId", async (req, res) => {
     const bookId = Number(req.params.bookId)
     const annotationId = Number(req.params.annotationId)

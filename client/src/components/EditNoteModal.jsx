@@ -1,4 +1,5 @@
 import { AnnotationForm } from "./AnnotationForm";
+import "./Modal.css"
 
 export function EditNoteModal({book, annotation, onClose, onSubmit}) {
     function handleBackdropClick(event) {

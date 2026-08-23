@@ -1,0 +1,23 @@
+.book-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  color: var(--text-primary);
+  background: var(--surface-page);
+}
+
+.book-content {
+  min-width: 0;
+}
+
+@media (max-width: 920px) {
+  .book-page {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .book-page {
+    display: block;
+  }
+}

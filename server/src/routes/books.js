@@ -3,6 +3,7 @@ import { pool } from "../db.js";
 
 const router = Router()
 
+//get all books from the database
 router.get("/", async (req, res) => {
     try {
         const result = await pool.query(`
@@ -33,6 +34,7 @@ const allowedStatuses = new Set([
     "planned"
 ])
 
+//create new book
 router.post("/", async (req, res) => {
     const {
         title,
@@ -129,6 +131,7 @@ router.post("/", async (req, res) => {
     }
 })
 
+//delete selected books
 router.delete("/", async (req, res) => {
     const { ids } = req.body
 
@@ -138,6 +141,7 @@ router.delete("/", async (req, res) => {
         })
     }
 
+    //converts ids into numbers and remove duplicates
     const bookIds = [...new Set(ids.map(Number))]
 
     if (bookIds.some(id => !Number.isInteger(id) || id <= 0)) {
@@ -167,6 +171,7 @@ router.delete("/", async (req, res) => {
     }
 })
 
+//update a book's status or rating
 router.patch("/:id", async (req, res) => {
     const bookId = Number(req.params.id)
     const {status, rating = null} = req.body
@@ -274,6 +279,7 @@ async function fetchWithRetry(url, options, attempts = 2) {
     throw lastError
 }
 
+//search open library for matching book covers
 router.get("/cover-search", async (req, res) => {
     const title = req.query.title?.trim()
     const author = req.query.author?.trim()

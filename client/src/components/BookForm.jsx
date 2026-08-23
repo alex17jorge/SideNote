@@ -1,23 +1,30 @@
 import { useState } from "react"
 import { CoverPicker } from "./CoverPicker"
+import "./Form.css"
 
+//the purpose of this component is to collect all the information needed to create a new book
+//then pass that information through onSubmit
 export function BookForm({onCancel, onSubmit}) {
     const [title, setTitle] = useState("")
     const [author, setAuthor] = useState("")
     const [coverId, setCoverId] = useState(null)
     
+    //updates the title as the user types
+    //coverId is cleared since the previously selected cover may not match the book
     function handleTitleChange(event){
         setTitle(event.target.value)
         setCoverId(null)
     }
-
+    //updates the author as the user types
+    //coverId is cleared since the previously selected cover may not match the book
     function handleAuthorChange(event){
         setAuthor(event.target.value)
         setCoverId(null)
     }
 
+    //when the form is submitted, gather all values and send them to onSubmit as one book object
     function handleSubmit(event){
-        event.preventDefault()
+        event.preventDefault() //stop refresh/submit
 
         const formData = new FormData(event.currentTarget)
         const rating = formData.get("rating")
@@ -55,7 +62,8 @@ export function BookForm({onCancel, onSubmit}) {
                 required
                 />
             </label>
-
+            
+            {/*contains the coverpicker component */}
             <CoverPicker title={title} author={author} selectedCoverId={coverId} onSelect={setCoverId}/>
 
             <div className="form-row">
@@ -89,7 +97,8 @@ export function BookForm({onCancel, onSubmit}) {
                 >
                 Cancel
                 </button>
-
+                
+                {/* having type as submit triggers the form's onSubmit when it is clicked */}
                 <button className="save-button" type="submit">
                 Add book
                 </button>

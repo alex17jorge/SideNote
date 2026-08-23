@@ -1,0 +1,12 @@
+.annotations {
+  padding: 24px 40px;
+  column-count: 2;
+  column-gap: 18px;
+}
+
+@media (max-width: 920px) {
+  .annotations {
+    padding: 24px;
+    column-count: 1;
+  }
+}

@@ -1,7 +1,10 @@
 import { BookForm } from "./BookForm"
-import "./BookPage.css"
+import "./Modal.css"
 
+//This component is responsible to show the modal when adding a new book
+//contains BookForm where the user can fill up the book data
 export function AddBookModal({onClose, onSubmit}){
+    //this function lets the user exit the modal
     function handlebackdropClick(event){
         if (event.target === event.currentTarget) {
             onClose()
@@ -30,7 +33,7 @@ export function AddBookModal({onClose, onSubmit}){
                         x
                     </button>
                 </div>
-
+                {/*BookForm for the input fields*/}
                 <BookForm onCancel={onClose} onSubmit={onSubmit} />
             </div>
         </div>  

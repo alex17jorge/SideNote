@@ -12,3 +12,6 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+//StrictMode helps detect potential problems in the code
+//BrowserRouter allowed the app to have different URLs/pages (enables routing)

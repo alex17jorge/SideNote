@@ -1,5 +1,8 @@
 import "./BookCard.css"
 
+
+//this component is for adding a book in the library page.
+//when it is clicked, it opens the addbookmodal
 export function AddBookCard({onClick, index = 0}) {
     return (
         <button
