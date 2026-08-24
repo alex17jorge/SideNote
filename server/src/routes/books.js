@@ -15,8 +15,9 @@ router.get("/", async (req, res) => {
                 status,
                 cover_id AS "coverId"
             FROM books
+            WHERE user_id = $1
             ORDER BY id
-        `)
+        `, [req.user.id])
 
         res.json(result.rows)
 
@@ -95,9 +96,10 @@ router.post("/", async (req, res) => {
             author,
             rating,
             status,
-            cover_id
+            cover_id,
+            user_id
             )
-            VALUES ($1, $2, $3, $4, $5)
+            VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING
             id,
             title,
@@ -111,7 +113,8 @@ router.post("/", async (req, res) => {
             author.trim(),
             ratingNumber,
             status,
-            coverIdNumber
+            coverIdNumber,
+            req.user.id
         ]
     )
 
@@ -155,9 +158,10 @@ router.delete("/", async (req, res) => {
             `
                 DELETE FROM books
                 WHERE id = ANY($1::int[])
+                  AND user_id = $2
                 RETURNING id
             `,
-            [bookIds]
+            [bookIds, req.user.id]
         )
 
         res.json({
@@ -211,6 +215,7 @@ router.patch("/:id", async (req, res) => {
                 SET status = $1,
                     rating = $2
                 WHERE id = $3
+                  AND user_id = $4
                 RETURNING
                     id,
                     title,
@@ -223,6 +228,7 @@ router.patch("/:id", async (req, res) => {
                 status,
                 status === "completed" ? ratingNumber : null,
                 bookId,
+                req.user.id,
             ]
         )
 

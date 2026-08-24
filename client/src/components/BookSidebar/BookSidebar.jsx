@@ -16,7 +16,7 @@ export function BookSidebar({
   return (
     <aside className="book-sidebar">
       <div className="sidebar-header">
-        <Link to="/">Back to library</Link>
+        <Link to="/library">Back to library</Link>
       </div>
 
       <div className="book-cover">

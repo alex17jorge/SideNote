@@ -1,6 +1,7 @@
 import { BookCard } from "./BookCard"
 import { AddBookCard } from "./AddBookCard"
 import { useState } from "react"
+import { useNavigate } from "react-router"
 import { AddBookModal } from "./AddBookModal"
 
 
@@ -11,6 +12,29 @@ export function Library({ books, onAddBook, onDeleteBooks }) {
   const [isDeleteMode, setIsDeleteMode] = useState(false)
   const [selectedBookIds, setSelectedBookIds] = useState(new Set())
   const [isDeleting, setIsDeleting] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+  const navigate = useNavigate()
+
+  async function handleLogout() {
+    setIsLoggingOut(true)
+
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      })
+
+      if (!response.ok) {
+        throw new Error("Could not log out")
+      }
+
+      navigate("/login")
+    } catch (error) {
+      console.error(error)
+      alert(error.message)
+      setIsLoggingOut(false)
+    }
+  }
 
   //used when the user is in delete mode, and click a book
   //used to toggle whether that book is selected
@@ -91,6 +115,15 @@ export function Library({ books, onAddBook, onDeleteBooks }) {
         </div>
 
         <div className="library-meta">
+          <button
+            type="button"
+            className="library-logout-button"
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+          >
+            {isLoggingOut ? "Logging out..." : "Log out"}
+          </button>
+
           <div className="library-count" aria-label={`${books.length} books in your library`}>
             <strong>{books.length}</strong>
             <span>{books.length === 1 ? "book" : "books"}</span>

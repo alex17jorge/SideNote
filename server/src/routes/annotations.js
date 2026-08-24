@@ -3,6 +3,14 @@ import { pool } from "../db.js";
 
 const router = Router({ mergeParams: true })
 
+async function userOwnsBook(bookId, userId) {
+    const result = await pool.query(
+        `SELECT 1 FROM books WHERE id = $1 AND user_id = $2`,
+        [bookId, userId]
+    )
+    return result.rowCount > 0
+}
+
 router.get("/", async (req, res) => {
     const bookId = Number(req.params.bookId)
 
@@ -13,6 +21,10 @@ router.get("/", async (req, res) => {
     }
 
     try {
+        if (!(await userOwnsBook(bookId, req.user.id))) {
+            return res.status(404).json({ message: "Book not found" })
+        }
+
         const result = await pool.query(
             `
                 SELECT
@@ -92,6 +104,10 @@ router.post("/", async (req, res) => {
     }
 
     try {
+        if (!(await userOwnsBook(bookId, req.user.id))) {
+            return res.status(404).json({ message: "Book not found" })
+        }
+
         const result = await pool.query(`
             INSERT INTO annotations (
                 book_id,
@@ -171,6 +187,10 @@ router.delete("/", async (req, res) => {
     }
 
     try {
+        if (!(await userOwnsBook(bookId, req.user.id))) {
+            return res.status(404).json({ message: "Book not found" })
+        }
+
         const result = await pool.query(
             `
                 DELETE FROM annotations
@@ -236,6 +256,10 @@ router.patch("/:annotationId", async (req, res) => {
     }
 
     try {
+        if (!(await userOwnsBook(bookId, req.user.id))) {
+            return res.status(404).json({ message: "Book not found" })
+        }
+
         const result = await pool.query(
             `
                 UPDATE annotations

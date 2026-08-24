@@ -250,7 +250,7 @@ export function BookPage({ books, onUpdateBook }) {
     return (
       <div>
         <h1>Book not found</h1>
-        <Link to="/">Back to Library</Link>
+        <Link to="/library">Back to Library</Link>
       </div>
     )
   }

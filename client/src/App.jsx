@@ -1,7 +1,9 @@
 import "./App.css"
-import { Routes, Route } from "react-router"
+import { Routes, Route, useLocation } from "react-router"
 import { Library } from "./components/Library"
 import { BookPage } from "./pages/BookPage/BookPage"
+import { LoginPage } from "./pages/LoginPage/LoginPage"
+import { RegisterPage } from "./pages/RegisterPage/RegisterPage"
 import { useState } from "react"
 import { useEffect } from "react"
 
@@ -9,12 +11,18 @@ export default function App() {
   const [books, setBooks] = useState([]) //use for storing books
   const [isLoadingBooks, setIsLoadingBooks] = useState(true) 
   const [booksError, setBooksError] = useState("")
+  const location = useLocation()
 
   //useEffect(())
   //Purpose: 
   //    When this component first renders, fetch the books from the backend. If the component disappears
   //    before the request finishes, cancel the request.
   useEffect(() => {
+    if (!location.pathname.startsWith("/library") && !location.pathname.startsWith("/books")) {
+      setIsLoadingBooks(false)
+      return
+    }
+
     const controller = new AbortController() //can cancel the fetch request later
 
     //function to get the books.
@@ -49,7 +57,7 @@ export default function App() {
     loadBooks()
 
     return () => controller.abort() //cancels unfinished request
-  }, [])
+  }, [location.pathname])
   
 
   //addBook is for adding a new book to the backend, then updating the book state so the new book appears in the UI
@@ -143,7 +151,10 @@ export default function App() {
   return (
     //The main routes in the app
     <Routes>
-      <Route path='/' element={<Library books={books} onAddBook={addBook} onDeleteBooks={deleteBooks}/>} />
+      <Route path="/" element={<LoginPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/library" element={<Library books={books} onAddBook={addBook} onDeleteBooks={deleteBooks}/>} />
       <Route path="/books/:id" element={<BookPage books={books} onUpdateBook={updateBook}/>} />
   
     </Routes>
