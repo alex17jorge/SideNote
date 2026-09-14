@@ -126,14 +126,14 @@
 }
 
 .library-delete-button {
-  border: 1px solid #111;
-  color: #fff;
-  background: #111;
+  border: 1px solid var(--line-subtle);
+  color: var(--text-muted);
+  background: transparent;
 }
 
 .library-delete-button:hover:not(:disabled) {
-  background: #343438;
-  border-color: #343438;
+  border-color: var(--text-muted);
+  color: var(--text-primary);
 }
 
 .library-delete-cancel {

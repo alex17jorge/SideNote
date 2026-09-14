@@ -115,15 +115,6 @@ export function Library({ books, onAddBook, onDeleteBooks }) {
         </div>
 
         <div className="library-meta">
-          <button
-            type="button"
-            className="library-logout-button"
-            onClick={handleLogout}
-            disabled={isLoggingOut}
-          >
-            {isLoggingOut ? "Logging out..." : "Log out"}
-          </button>
-
           <div className="library-count" aria-label={`${books.length} books in your library`}>
             <strong>{books.length}</strong>
             <span>{books.length === 1 ? "book" : "books"}</span>
@@ -168,6 +159,15 @@ export function Library({ books, onAddBook, onDeleteBooks }) {
                   : "Delete books"}
             </button>
           </div>
+
+          <button
+            type="button"
+            className="library-logout-button"
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+          >
+            {isLoggingOut ? "Logging out..." : "Log out"}
+          </button>
         </div>
       </header>
       

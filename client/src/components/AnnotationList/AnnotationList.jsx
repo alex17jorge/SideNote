@@ -19,7 +19,7 @@ export function AnnotationList({
   }
 
   if (annotations.length === 0) {
-    return <div className="annotations"><p>No annotations found.</p></div>
+    return <div className="annotations"><p>Nothing annotated yet.</p></div>
   }
 
   return (

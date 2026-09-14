@@ -46,18 +46,16 @@ export function BookCard({
       </div>
       
       {/*if the rating field of a book is not null, show the value at the footer. 
-        if it is null then show TBC instead.
+        if it is null, leave the footer empty.
       */}
       <div className="book-card__footer">
-        {book.rating !== null ? (
+        {book.rating !== null && book.rating !== undefined && (
           <span
             className="book-card__rating"
             aria-label={`${book.rating} out of 5 stars`}
           >
             <span aria-hidden="true">{"★".repeat(starCount)}</span>
           </span>
-        ) : (
-          <span>TBC</span>
         )}
       </div>
     </>

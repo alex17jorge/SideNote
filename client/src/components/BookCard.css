@@ -172,7 +172,6 @@ button.book-card {
 .book-card__footer > span:last-child {
   color: var(--text-primary);
   font-weight: 600;
-  transition: transform 150ms ease;
 }
 
 .book-card__footer > span.book-card__rating {
@@ -180,10 +179,6 @@ button.book-card {
   font-size: 15px;
   letter-spacing: 0.12em;
   line-height: 1;
-}
-
-.book-card:hover .book-card__footer > span:last-child {
-  transform: translateX(3px);
 }
 
 .add-book-card {

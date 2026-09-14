@@ -44,32 +44,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   min-width: 120px;
   padding: 10px 16px;
-  border: 1px solid var(--text-primary);
+  border: 1px solid var(--line-subtle);
   border-radius: 6px;
-  color: #fff;
-  background: var(--text-primary);
+  color: var(--text-muted);
+  background: transparent;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.add-button span {
-  font-size: 18px;
-  line-height: 1;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .add-button:hover {
-  border-color: #343438;
-  background: #343438;
+  border-color: var(--text-muted);
+  color: var(--text-primary);
 }
 
-.add-button:active {
-  background: #111;
+.add-button span {
+  display: none;
 }
 
 .add-button:focus-visible,
