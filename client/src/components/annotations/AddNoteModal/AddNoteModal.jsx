@@ -1,5 +1,5 @@
-import { AnnotationForm } from "./AnnotationForm";
-import "./Modal.css"
+import { AnnotationForm } from "../AnnotationForm/AnnotationForm";
+import "../../shared/Modal.css"
 
 export function AddNoteModal({book, onClose, onSubmit}){
     function handleBackdropClick(event){

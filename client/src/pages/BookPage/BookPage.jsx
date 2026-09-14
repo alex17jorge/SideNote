@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
-import { AddNoteModal } from "../../components/AddNoteModal"
-import { AnnotationList } from "../../components/AnnotationList/AnnotationList"
-import { AnnotationToolbar } from "../../components/AnnotationToolbar/AnnotationToolbar"
-import { BookSidebar } from "../../components/BookSidebar/BookSidebar"
-import { EditNoteModal } from "../../components/EditNoteModal"
+import { AddNoteModal } from "../../components/annotations/AddNoteModal/AddNoteModal"
+import { AnnotationList } from "../../components/annotations/AnnotationList/AnnotationList"
+import { AnnotationToolbar } from "../../components/annotations/AnnotationToolbar/AnnotationToolbar"
+import { BookSidebar } from "../../components/books/BookSidebar/BookSidebar"
+import { EditNoteModal } from "../../components/annotations/EditNoteModal/EditNoteModal"
 import "./BookPage.css"
 
 //This component is the second page/route of the app

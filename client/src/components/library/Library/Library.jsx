@@ -1,8 +1,8 @@
-import { BookCard } from "./BookCard"
-import { AddBookCard } from "./AddBookCard"
+import { BookCard } from "../../books/BookCard/BookCard"
+import { AddBookCard } from "../../books/AddBookCard/AddBookCard"
 import { useState } from "react"
 import { useNavigate } from "react-router"
-import { AddBookModal } from "./AddBookModal"
+import { AddBookModal } from "../../books/AddBookModal/AddBookModal"
 
 
 //main purpose of Library is to display the user's book and manage main actions

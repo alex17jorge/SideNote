@@ -1,5 +1,5 @@
 import { useState } from "react"
-import "./Form.css"
+import "../../shared/Form.css"
 
 export function AnnotationForm({book, onCancel, onSubmit, initialValues = null}){
     const [type, setType] = useState(initialValues?.type ?? "thought")

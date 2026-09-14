@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { CoverPicker } from "./CoverPicker"
-import "./Form.css"
+import { CoverPicker } from "../CoverPicker/CoverPicker"
+import "../../shared/Form.css"
 
 //the purpose of this component is to collect all the information needed to create a new book
 //then pass that information through onSubmit

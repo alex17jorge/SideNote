@@ -69,13 +69,6 @@ button.book-card {
   gap: 12px;
 }
 
-.book-card__number {
-  color: var(--text-muted);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
-  font-style: italic;
-}
-
 .book-card__selection {
   display: grid;
   place-items: center;

@@ -1,6 +1,6 @@
 import "./App.css"
 import { Routes, Route, useLocation } from "react-router"
-import { Library } from "./components/Library"
+import { Library } from "./components/library/Library/Library"
 import { BookPage } from "./pages/BookPage/BookPage"
 import { LoginPage } from "./pages/LoginPage/LoginPage"
 import { RegisterPage } from "./pages/RegisterPage/RegisterPage"

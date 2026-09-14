@@ -1,4 +1,4 @@
-import "./BookCard.css"
+import "../BookCard/BookCard.css"
 
 
 //this component is for adding a book in the library page.

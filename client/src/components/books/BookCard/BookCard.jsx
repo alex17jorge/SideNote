@@ -25,19 +25,12 @@ export function BookCard({
         <span className={`book-status book-status--${book.status}`}>
           {book.status}
         </span>
-        {/*checks if the bookcard is current being used in selection/delete mode
-            if a book is currently selected, show check mark.
-            if not in selection mode, show the book's number in the library instead
-        */}
+        {/*shows the selection control when the bookcard is in selection/delete mode*/}
         {selectionMode ? (
           <span className="book-card__selection" aria-hidden="true">
             {isSelected ? "✓" : ""}
           </span>
-        ) : (
-          <span className="book-card__number" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        )}
+        ) : null}
       </div>
 
       <div className="book-card__title-block">

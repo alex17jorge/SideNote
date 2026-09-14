@@ -1,5 +1,5 @@
-import { BookForm } from "./BookForm"
-import "./Modal.css"
+import { BookForm } from "../BookForm/BookForm"
+import "../../shared/Modal.css"
 
 //This component is responsible to show the modal when adding a new book
 //contains BookForm where the user can fill up the book data
