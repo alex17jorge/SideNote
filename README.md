@@ -170,3 +170,9 @@ All book and annotation endpoints require an authenticated session.
 - Use a strong, unique `SESSION_SECRET` outside local development.
 - Production sessions use secure cookies when `NODE_ENV=production`.
 - User passwords are never stored directly; only Argon2 hashes are persisted.
+
+<img width="1106" height="654" alt="image" src="https://github.com/user-attachments/assets/f124a50a-a7df-43a1-9e09-076f9f991821" />
+<img width="1253" height="653" alt="image" src="https://github.com/user-attachments/assets/08756fb5-c909-42ca-b1c5-c6264171501d" />
+
+
+
